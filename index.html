@@ -57,13 +57,13 @@ header .txt{position:relative;max-width:min(64%,560px)}
 <style>
 #note{background:var(--field);border-bottom:1px solid var(--line);padding-block:10px;font-size:15px}
 .filters{padding-block:22px 16px}
-.row1{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px}
+.row1{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:12px}
 .row2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:12px}
 .filters label{display:block}.filters label input,.filters label select{margin-top:4px;font-weight:400}
 .dates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;max-width:500px}
 @media(max-width:1000px) and (min-width:801px){.row2{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #more{display:none;width:100%;margin-top:12px}
-@media(max-width:800px){.row1,.row2{grid-template-columns:1fr 1fr}.row1 label:first-child,.row1 label:last-child{grid-column:1/-1}}
+@media(max-width:800px){.row1,.row2{grid-template-columns:1fr 1fr}.row1 label:first-child{grid-column:1/-1}}
 @media(max-width:600px){#more{display:block}.filters:not(.open) .adv{display:none}}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-block:2px solid var(--ink);padding-block:12px}
 .bar h2{font-size:24px;margin-right:auto}#upd{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--soft);font-size:15px}#btnR{color:var(--ink)}
@@ -76,6 +76,7 @@ header .txt{position:relative;max-width:min(64%,560px)}
       <label for="fQ">Cari<input id="fQ" type="search" placeholder="Lokasi, uraian, section…"></label>
       <label for="fPeny">Penyulang<select id="fPeny"></select></label>
       <label for="fSec">Section<select id="fSec"></select></label>
+      <label for="fKat">Kategori<select id="fKat"></select></label>
       <label for="fStatus">Status<select id="fStatus"><option value="">Semua</option><option value="buka">Perlu dieksekusi</option><option>Belum</option><option>Ditunda</option><option>Tidak dapat dieksekusi</option><option>Selesai</option></select></label>
     </div>
     <div class="row2 adv">
@@ -135,7 +136,7 @@ fieldset{border:0;margin:0;padding:0}.seg{display:grid;grid-template-columns:1fr
 .seg input{position:absolute;inset:0;opacity:0;margin:0;height:100%;cursor:pointer}
 .seg label:has(:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}.seg label:has(:focus-visible){outline:3px solid var(--blue);z-index:1}
 small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:3px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;max-height:158px;overflow-y:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;max-height:158px;overflow-y:auto}#iKat,#iSub{max-height:none}#wSub{border-left:3px solid var(--ink);padding-left:14px}#katS{padding:0;color:var(--blue);text-align:left}
 .chips label{position:relative;display:grid;place-items:center;min-height:44px;min-width:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;background:var(--field);font-weight:500;cursor:pointer;overflow-wrap:anywhere}
 .chips input{position:absolute;inset:0;height:100%;opacity:0;margin:0;cursor:pointer}.chips label:has(:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}.chips label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:-3px}
 #xInfo{width:100%;margin:0;font-weight:600}.acts{display:flex;flex-wrap:wrap;gap:10px}.acts button{flex:1 1 auto}.two{border-top:1px solid var(--line);padding-top:16px}
@@ -150,10 +151,12 @@ small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:
   <label class="t" for="iPeny">Penyulang<select id="iPeny"></select></label>
   <label class="t" for="iSec">Section<input id="iSec" list="secs" autocomplete="off"><datalist id="secs"></datalist></label>
   <label class="t full" for="iPenyL" id="wL" hidden>Nama penyulang lain<input id="iPenyL" autocomplete="off"></label>
-  <label class="t full" for="iLok">Titik lokasi<input id="iLok" autocomplete="off"><small>Nomor tiang, gardu, atau koordinat (mis. 1.2885, 97.6143) agar bisa dibuka di peta.</small></label>
+  <label class="t full" for="iLok">Titik lokasi<input id="iLok" autocomplete="off"><small>Sebaiknya nomor tiang atau gardu beserta koordinatnya, mis. GS 174, 1.2783774, 97.82828.</small></label>
   <label class="t full" for="iAlm">Alamat<input id="iAlm" autocomplete="off"><small id="almInfo" aria-live="polite"></small></label>
-  <fieldset class="full"><legend>Jenis temuan</legend><div class="seg"><label><input type="radio" name="jenis" id="jG" value="Gangguan">Gangguan</label><label><input type="radio" name="jenis" id="jP" value="Potensi gangguan">Potensi gangguan</label></div></fieldset>
+  <fieldset class="full"><legend>Jenis temuan</legend><div class="seg"><label><input type="radio" name="jenis" id="jG" value="Gangguan">Gangguan</label><label><input type="radio" name="jenis" id="jP" value="Potensi gangguan">Potensi gangguan</label></div><small>Gangguan: sudah menyebabkan trip, padam, atau kerusakan. Potensi: belum.</small></fieldset>
   <label class="t full" for="iGgn">Uraian gangguan<textarea id="iGgn" rows="3"></textarea></label>
+  <fieldset class="full"><legend>Kategori</legend><div class="chips" id="iKat"></div><button type="button" class="link" id="katS" hidden></button></fieldset>
+  <fieldset class="full" id="wSub" hidden><legend id="lSub"></legend><div class="chips" id="iSub"></div></fieldset>
   <fieldset><legend>Butuh padam?</legend><div class="seg"><label><input type="radio" name="padam" id="pY" value="1">Ya</label><label><input type="radio" name="padam" id="pN" value="0">Tidak</label></div></fieldset>
   <fieldset><legend>Butuh crane?</legend><div class="seg"><label><input type="radio" name="crane" id="cY" value="1">Ya</label><label><input type="radio" name="crane" id="cN" value="0">Tidak</label></div></fieldset>
   <label class="t full" for="iTgl" id="wTgl">Tanggal rencana eksekusi<input id="iTgl" type="date"><small>Kosongkan bila belum dijadwalkan.</small></label>
@@ -172,6 +175,7 @@ small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:
   <label class="t xr" for="xDari">Dari<input id="xDari" type="date"></label><label class="t xr" for="xSampai">Sampai<input id="xSampai" type="date"></label>
   <label class="t" for="xStatus">Status<select id="xStatus"></select></label>
   <label class="t" for="xJenis">Jenis<select id="xJenis"></select></label>
+  <label class="t full" for="xKat">Kategori<select id="xKat"></select></label>
   <label class="t" for="xPadam">Padam<select id="xPadam"></select></label>
   <label class="t" for="xCrane">Crane<select id="xCrane"></select></label>
   <label class="t" for="xBer">Laporan berulang<select id="xBer"></select></label>
@@ -225,9 +229,19 @@ small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:
 <script>
 /* URL Apps Script. Semua perangkat langsung terhubung ke spreadsheet ini. */
 const API_URL='https://script.google.com/macros/s/AKfycbx_kalGCiOf9ODZDi-U54KuhFJvPUR04aUV-uehwozfeF5QopyYSpyE2OruizAQK3Da/exec';
+/* Daftar kategori dan sub kategori. Boleh ditambah atau diubah di sini, tidak perlu mengubah Code.gs. */
+const KATEGORI={
+  'Vegetasi':['Pohon','Ranting atau dahan','Bambu','Tanaman merambat'],
+  'Konstruksi':['Tiang miring','Tiang keropos atau retak','Travers','Pondasi','Skur'],
+  'Penghantar':['Kawat rantas','Kawat putus','Andongan rendah','Jarak antarkawat','Sambungan'],
+  'Komponen':['Isolator','Jumper','Konektor','FCO','Arrester'],
+  'Peralatan':['Trafo','LBS','Recloser','DS','PMCB'],
+  'Lingkungan':['Layang-layang','Hewan','Bangunan','Reklame','Longsor atau banjir'],
+  'Lainnya':[]
+};
 {
 const $=i=>document.getElementById(i),PENY=['GB.1','GB.2','GB.3','GB.4','GN.1','GN.2','GN.3','GN.4','GN.5','GST.01','GST.02','GST.03','GFK.01','GFK.02','GFK.03','GMW.1','GMW.2','GMW.3','GMW.4','GMW.6','GMW.7'];
-const F=['fQ','fPeny','fSec','fStatus','fJenis','fPadam','fCrane','fTgl','fBer','fSort','fDari','fSampai'];
+const F=['fQ','fPeny','fSec','fKat','fStatus','fJenis','fPadam','fCrane','fTgl','fBer','fSort','fDari','fSampai'];
 const cmp=(a,b)=>String(a).localeCompare(String(b),'id',{numeric:true});
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const okTgl=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),toD=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)};
@@ -239,7 +253,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const opts=(s,list,first)=>{const v=s.value;s.replaceChildren(...(first?[new Option(first,'')]:[]),...list.map(o=>Array.isArray(o)?new Option(o[0],o[1]):new Option(o,o)));if(v&&![...s.options].some(o=>o.value===v))s.add(new Option(v,v));s.value=v};
 const buka=r=>r.status==='Belum'||r.status==='Ditunda';
 /* Data dari versi lama belum punya status, alasan, dan nama. */
-const norm=r=>({alamat:'',alasan:'',tunda:0,semula:'',pelapor:'',pengubah:'',beda:'',...r,status:r.status||(r.selesai?'Selesai':'Belum'),selesai:r.status?r.status==='Selesai':!!r.selesai});
+const norm=r=>({alamat:'',alasan:'',tunda:0,semula:'',pelapor:'',pengubah:'',beda:'',kategori:'',sub:'',...r,status:r.status||(r.selesai?'Selesai':'Belum'),selesai:r.status?r.status==='Selesai':!!r.selesai});
 const telat=r=>buka(r)&&!!r.tanggal&&r.tanggal<iso(new Date());
 /* Membaca koordinat desimal (titik atau koma), salinan Google Maps, dan derajat-menit-detik. */
 function coords(t){
@@ -254,7 +268,18 @@ const uniq=a=>[...new Set(a.filter(Boolean))].sort(cmp);
 const note=(t,b,f)=>{$('note').textContent=t||'';$('note').hidden=!t;if(t&&b){const x=el('button','',b);x.type='button';x.onclick=f;$('note').append(x)}};
 function toast(t,undo){clearTimeout(tt);const b=$('toast');b.replaceChildren(el('span','',t));if(undo){const u=el('button','','Urungkan');u.type='button';u.onclick=()=>{b.hidden=true;undo()};b.append(u)}b.hidden=false;tt=setTimeout(()=>b.hidden=true,undo?8000:3500)}
 
+const urut=k=>{const i=Object.keys(KATEGORI).indexOf(k);return i<0?99:i};
+const katT=r=>r.kategori?r.kategori+(r.sub?': '+r.sub:''):'Belum dikategorikan';
+/* Saran kategori dari uraian. Hanya saran, tidak pernah diisi sendiri. */
+const SARAN=[[/ranting|dahan/,'Vegetasi','Ranting atau dahan'],[/bambu/,'Vegetasi','Bambu'],[/rambat/,'Vegetasi','Tanaman merambat'],[/pohon|kelapa|sawit|rabas/,'Vegetasi','Pohon'],
+  [/isolator/,'Komponen','Isolator'],[/jumper/,'Komponen','Jumper'],[/kone[kc]tor|connector/,'Komponen','Konektor'],[/\bfco\b|cut ?out|\bfuse/,'Komponen','FCO'],[/arr?ester|\bla\b/,'Komponen','Arrester'],
+  [/trafo|transformator/,'Peralatan','Trafo'],[/\blbsm?\b/,'Peralatan','LBS'],[/recloser/,'Peralatan','Recloser'],[/\bds\b/,'Peralatan','DS'],[/pmcb/,'Peralatan','PMCB'],
+  [/layang/,'Lingkungan','Layang-layang'],[/burung|ular|monyet|kera|hewan|sarang/,'Lingkungan','Hewan'],[/reklame|baliho|spanduk/,'Lingkungan','Reklame'],[/longsor|banjir/,'Lingkungan','Longsor atau banjir'],
+  [/travers|cross ?arm/,'Konstruksi','Travers'],[/pondasi|fondasi/,'Konstruksi','Pondasi'],[/skur|guy ?wire|stay ?wire/,'Konstruksi','Skur'],[/tiang.*(miring|condong)|(miring|condong).*tiang/,'Konstruksi','Tiang miring'],[/tiang.*(keropos|retak|patah)|(keropos|retak|patah).*tiang/,'Konstruksi','Tiang keropos atau retak'],
+  [/rantas/,'Penghantar','Kawat rantas'],[/(kawat|kabel|penghantar).*putus|putus.*(kawat|kabel|penghantar)/,'Penghantar','Kawat putus'],[/andongan|kendor|kendur/,'Penghantar','Andongan rendah'],[/sambungan/,'Penghantar','Sambungan'],[/bangunan|rumah|gedung|atap/,'Lingkungan','Bangunan']];
+const saran=t=>{const x=SARAN.find(a=>a[0].test(String(t||'').toLowerCase()));return x&&KATEGORI[x[1]]?{kategori:x[1],sub:KATEGORI[x[1]].includes(x[2])?x[2]:''}:null};
 function lists(){
+  opts($('fKat'),[['Belum dikategorikan','__belum'],...uniq([...Object.keys(KATEGORI),...data.map(r=>r.kategori)]).sort((a,b)=>urut(a)-urut(b)).flatMap(k=>[k,...uniq(data.filter(r=>r.kategori===k).map(r=>r.sub)).map(x=>[k+': '+x,k+'|'+x])])],'Semua');
   const all=uniq([...PENY,...data.map(r=>r.penyulang)]);
   opts($('fPeny'),uniq(data.map(r=>r.penyulang)),'Semua');
   opts($('fSec'),uniq(data.filter(r=>!$('fPeny').value||r.penyulang===$('fPeny').value).map(r=>r.section)),'Semua');
@@ -263,27 +288,30 @@ function lists(){
 function secs(){const p=penyVal();$('secs').replaceChildren(...uniq(data.filter(r=>!p||r.penyulang===p).map(r=>r.section)).map(s=>new Option(s,s)));$('wL').hidden=$('iPeny').value!=='__lain'}
 const penyVal=()=>$('iPeny').value==='__lain'?$('iPenyL').value.trim().toUpperCase():$('iPeny').value;
 
-/* Mencari laporan yang mungkin sama: dari jarak atau nama titik lokasi, penyulang, section, dan kemiripan uraian. */
+/* Mencari laporan yang mungkin sama. Nomor tiang atau gardu didahulukan, lalu jarak koordinat.
+   Jarak antartiang sekitar 50 m: di bawah DEKAT meter selalu ditandai, sampai JAUH meter hanya bila uraiannya mirip. */
+const DEKAT=10,JAUH=20;
 const STOP=new Set('di ke dari dan yang pada dengan ada sudah akan untuk perlu oleh dekat hampir'.split(' '));
 const kata=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(w=>w&&!STOP.has(w));
 const tri=s=>{const o=new Set();for(const w of kata(s)){const x=' '+w+' ';for(let i=0;i<x.length-2;i++)o.add(x.slice(i,i+3))}return o};
 const mirip=(a,b)=>{if(!a.size||!b.size)return 0;let n=0;for(const x of a)if(b.has(x))n++;return 2*n/(a.size+b.size)};
-const kode=s=>new Set([...String(s||'').toLowerCase().matchAll(/([a-z]+)[\s.\-\/]*(\d+(?:[.\-\/]\d+)*)/g)].map(m=>m[1]+m[2].split(/\D/).map(Number).join('.')));
+const tanpaTitik=s=>String(s||'').replace(/https?:\S+/gi,' ').replace(/-?\d{1,2}\.\d{3,}\s*[,; ]\s*-?\d{2,3}\.\d{3,}/g,' ').replace(/-?\d{1,2},\d{3,}\s*[,; ]\s*-?\d{2,3},\d{3,}/g,' ').replace(/\d{1,3}\s*°[^A-Za-z]*(LU|LS|BT|BB|[NSEWUT])/gi,' ');
+const kode=s=>new Set([...tanpaTitik(s).toLowerCase().matchAll(/([a-z]+)[\s.\-\/]*(\d+(?:[.\-\/]\d+)*)/g)].map(m=>m[1]+m[2].split(/\D/).map(Number).join('.')));
 const jarak=(a,b)=>{const k=Math.PI/180,x=(b[1]-a[1])*k*Math.cos((a[0]+b[0])/2*k),y=(b[0]-a[0])*k;return Math.hypot(x,y)*6371000};
-const ciri=r=>({r,c:coords(r.lokasi),k:kode(r.lokasi),l:tri(r.lokasi),g:tri(r.gangguan),s:kata(r.section).join(' ')});
+const ciri=r=>({r,c:coords(r.lokasi),k:kode(r.lokasi),l:tri(r.lokasi),g:tri(r.gangguan),t:r.sub&&r.sub!=='Lainnya'?r.kategori+'|'+r.sub:''});
 function banding(a,b){
-  const sama=a.r.penyulang===b.r.penyulang;let p=0,t='';
-  if(a.c&&b.c){const d=jarak(a.c,b.c);if(d>100||(!sama&&d>30))return null;p=d<=30?2:1;t=d<1?'titik lokasi sama':'jarak sekitar '+Math.round(d)+' m'}
-  else if(!sama)return null;
-  else if(!a.c&&!b.c){
-    if(a.k.size&&b.k.size){const n=[...a.k].filter(x=>b.k.has(x)).length;if(!n)return null;p=n===a.k.size&&n===b.k.size?2:1;t=p===2?'titik lokasi sama':'titik lokasi mirip'}
-    else if(a.k.size===b.k.size&&mirip(a.l,b.l)>=.75){p=2;t='titik lokasi mirip'}
+  const sama=a.r.penyulang===b.r.penyulang,d=a.c&&b.c?jarak(a.c,b.c):null,kt=!!a.t&&a.t===b.t,g=Math.max(mirip(a.g,b.g),kt?.4:0),m=d===null?'':d<1?'':'jarak sekitar '+Math.round(d)+' m';
+  const h=(kuat,...w)=>({kuat,w:[...w,kt?'kategori sama':g>=.4?'uraian mirip':''].filter(Boolean).join(', ')});
+  if(a.k.size&&b.k.size){
+    const n=[...a.k].filter(x=>b.k.has(x)).length;if(n<Math.min(a.k.size,b.k.size))return null;
+    if(sama&&a.k.size===b.k.size)return h(g>=.3&&!(d>100),'nomor tiang atau gardu sama',d>=JAUH?m:'');
+    if(sama&&d===null)return g>=.4?h(false,'nomor tiang atau gardu mirip'):null;
   }
-  const g=mirip(a.g,b.g),w=[t,g>=.4?'uraian mirip':''].filter(Boolean).join(', ');
-  if(p===2&&sama)return{kuat:g>=.3,w};
-  if(p===2&&g>=.5)return{kuat:false,w:w+', beda penyulang'};
-  if(p===1&&g>=.4)return{kuat:false,w};
-  if(!p&&a.s&&a.s===b.s&&g>=.75)return{kuat:false,w:'section sama, uraian mirip'};
+  if(d!==null){
+    if(d<DEKAT)return sama?h(g>=.3,m||'titik lokasi sama'):g>=.5?h(false,m||'titik lokasi sama','beda penyulang'):null;
+    return d<=JAUH&&sama&&g>=.4?h(false,m):null;
+  }
+  if(sama&&!a.c&&!b.c&&!a.k.size&&!b.k.size&&mirip(a.l,b.l)>=.75)return h(g>=.3,'titik lokasi mirip');
   return null;
 }
 const pisah=(a,b)=>!!(b.id&&(a.beda||'').split(',').includes(b.id)||a.id&&(b.beda||'').split(',').includes(a.id));
@@ -303,14 +331,14 @@ function period(k){
 function pick(c){
   const q=c.q.trim().toLowerCase(),[a,b]=c.tgl==='custom'?[c.dari,c.sampai]:period(c.tgl),yn=(v,x)=>!v||!!x===(v==='1');
   const day=x=>c.by==='dibuat'?(x.dibuat?iso(new Date(x.dibuat)):''):x.tanggal;
-  const r=data.filter(x=>(!c.peny.length||c.peny.includes(x.penyulang))&&(!c.sec.length||c.sec.includes(x.section))&&(!c.jenis||x.jenis===c.jenis)&&(!c.status||(c.status==='buka'?buka(x):x.status===c.status))&&yn(c.padam,x.padam)&&yn(c.crane,x.crane)&&yn(c.ber,dups().has(x.id))
+  const r=data.filter(x=>(!c.peny.length||c.peny.includes(x.penyulang))&&(!c.sec.length||c.sec.includes(x.section))&&(!c.jenis||x.jenis===c.jenis)&&(!c.kat||(c.kat==='__belum'?!x.kategori:c.kat.includes('|')?x.kategori+'|'+x.sub===c.kat:x.kategori===c.kat))&&(!c.status||(c.status==='buka'?buka(x):x.status===c.status))&&yn(c.padam,x.padam)&&yn(c.crane,x.crane)&&yn(c.ber,dups().has(x.id))
     &&(c.tgl!=='none'||(!x.tanggal&&buka(x)))&&(c.tgl!=='lewat'||telat(x))&&(!(a||b)||(day(x)&&(!a||day(x)>=a)&&(!b||day(x)<=b)))
-    &&(!q||[x.penyulang,x.section,x.lokasi,x.alamat,x.jenis,x.gangguan,x.status,x.alasan,x.pelapor].join(' ').toLowerCase().includes(q)));
+    &&(!q||[x.penyulang,x.section,x.lokasi,x.alamat,x.jenis,x.gangguan,x.status,x.alasan,x.pelapor,x.kategori,x.sub].join(' ').toLowerCase().includes(q)));
   const byP=(x,y)=>cmp(x.penyulang,y.penyulang)||cmp(x.section,y.section)||cmp(x.lokasi,y.lokasi),byT=(x,y)=>(x.tanggal||'9').localeCompare(y.tanggal||'9');
   return r.sort(c.sort==='peny'?(x,y)=>byP(x,y)||byT(x,y):c.sort==='baru'?(x,y)=>(y.dibuat||0)-(x.dibuat||0):(x,y)=>byT(x,y)||byP(x,y));
 }
 const V=i=>$(i).value,one=v=>v?[v]:[];
-const filtered=()=>pick({q:V('fQ'),peny:one(V('fPeny')),sec:one(V('fSec')),status:V('fStatus'),jenis:V('fJenis'),padam:V('fPadam'),crane:V('fCrane'),ber:V('fBer'),by:'tanggal',tgl:V('fTgl'),dari:V('fDari'),sampai:V('fSampai'),sort:V('fSort')});
+const filtered=()=>pick({q:V('fQ'),peny:one(V('fPeny')),sec:one(V('fSec')),status:V('fStatus'),jenis:V('fJenis'),kat:V('fKat'),padam:V('fPadam'),crane:V('fCrane'),ber:V('fBer'),by:'tanggal',tgl:V('fTgl'),dari:V('fDari'),sampai:V('fSampai'),sort:V('fSort')});
 const active=()=>F.filter(f=>f!=='fSort'&&f!=='fDari'&&f!=='fSampai'&&$(f).value);
 const STAT=[['Total temuan',()=>true,null],['Perlu dieksekusi',buka,['fStatus','buka']],['Butuh padam',r=>r.padam,['fPadam','1']],['Tidak butuh padam',r=>!r.padam,['fPadam','0']],['Butuh crane',r=>r.crane,['fCrane','1']],['Belum dijadwalkan',r=>!r.tanggal&&buka(r),['fTgl','none']]];
 function render(){
@@ -326,7 +354,9 @@ function render(){
     td('Penyulang','p',r.penyulang);td('Section','',r.section||'-');
     const m=coords(r.lokasi),lk=td('Titik lokasi','w',r.lokasi);
     if(m){const a=el('a','','Buka peta');a.href='https://www.google.com/maps?q='+m.join(',');a.target='_blank';a.rel='noopener';lk.append(' ',a)}if(r.alamat)lk.append(el('span','alm',r.alamat))
-    const g=td('Gangguan','w');g.append(el('span','tag'+(r.jenis==='Gangguan'?' g':''),r.jenis),el('span','g0',r.gangguan));const dp=dups().get(r.id);if(dp){const b=el('button','link dup',(dp.some(x=>x.kuat)?'Berulang: mirip ':'Mungkin berulang: mirip ')+dp.length+' laporan');b.type='button';b.onclick=()=>showDup(r.id);g.append(b)}
+    const g=td('Gangguan','w');g.append(el('span','tag'+(r.jenis==='Gangguan'?' g':''),r.jenis),el('span','g0',r.gangguan),el('span','why',katT(r)));
+    const sr=!r.kategori&&saran(r.gangguan);if(sr){const b=el('button','link dup','Pakai saran '+katT(sr));b.type='button';b.onclick=async()=>{if(await izin('Mengubah temuan memerlukan nama dan PIN.')&&byId(r.id))put(byId(r.id),sr,'ubah','','Kategori diisi')};g.append(b)}
+    const dp=dups().get(r.id);if(dp){const b=el('button','link dup',(dp.some(x=>x.kuat)?'Berulang: mirip ':'Mungkin berulang: mirip ')+dp.length+' laporan');b.type='button';b.onclick=()=>showDup(r.id);g.append(b)}
     td('Padam',r.padam?'yes':'no',r.padam?'Butuh padam':'Tidak');td('Crane',r.crane?'yes':'no',r.crane?'Butuh crane':'Tidak');
     td('Rencana eksekusi',r.tanggal?'d':'no',tgl(r.tanggal)+(telat(r)?' (lewat)':'')).classList.toggle('yes',telat(r));
     const st=td('Status',r.selesai?'ok':buka(r)?'':'yes');st.append(r.status+(r.tunda?' ('+r.tunda+'x ditunda)':''));if(r.semula&&r.semula!==r.tanggal)st.append(el('span','why','Semula '+tgl(r.semula)));if(r.alasan)st.append(el('span','why','Alasan: '+r.alasan));
@@ -350,16 +380,22 @@ const okNama=n=>/^[\p{L}][\p{L}\p{M}.,' \-]{2,79}$/u.test(n);
 let yakin=false,simT;
 function similar(){
   const v=readF(),p=penyVal(),box=$('simil');box.hidden=true;box.replaceChildren();if(!p||!v.l.trim())return[];
-  dups();const me=ciri({id:edit?.id||'',penyulang:p,section:v.s,lokasi:v.l,gangguan:v.g,beda:edit?.beda||''});
+  dups();const me=ciri({id:edit?.id||'',penyulang:p,section:v.s,lokasi:v.l,gangguan:v.g,kategori:v.k,sub:v.sb,beda:edit?.beda||''});
   const o=dCiri.filter(x=>x.r.id!==edit?.id).map(x=>({r:x.r,h:banding(me,x)})).filter(x=>x.h&&!pisah(me.r,x.r)).sort((a,b)=>b.h.kuat-a.h.kuat||(b.r.dibuat||0)-(a.r.dibuat||0));
   if(o.length){box.append(el('p','','Mungkin sudah pernah dilaporkan ('+o.length+')'),...o.slice(0,3).map(({r,h})=>{const d=el('div');d.append(el('b','',r.penyulang+', '+r.section+': '+r.gangguan),el('span','',r.lokasi+'. '+setuju(r)+'. Alasan: '+h.w+'.'));return d}));box.hidden=false}
   return o;
 }
 const rad=n=>document.querySelector('[name='+n+']:checked')?.value??'',setR=(n,v)=>document.querySelectorAll('[name='+n+']').forEach(e=>e.checked=e.value===v);
-const readF=()=>({p:$('iPeny').value,pl:$('iPenyL').value,s:$('iSec').value,l:$('iLok').value,a:$('iAlm').value,g:$('iGgn').value,t:$('iTgl').value,j:rad('jenis'),pd:rad('padam'),c:rad('crane'),n:$('iNama').value});
-function fillF(v={}){$('iPeny').value=v.p||'';$('iPenyL').value=v.pl||'';$('iSec').value=v.s||'';$('iLok').value=v.l||'';$('iAlm').value=v.a||'';almReset();$('iGgn').value=v.g||'';$('iTgl').value=v.t||'';setR('jenis',v.j);setR('padam',v.pd);setR('crane',v.c);$('iNama').value=v.n||nama;$('wNama').hidden=!!edit;$('wTgl').hidden=!!edit?.tanggal;yakin=false;$('err').hidden=true;secs()}
+const readF=()=>({p:$('iPeny').value,pl:$('iPenyL').value,s:$('iSec').value,l:$('iLok').value,a:$('iAlm').value,g:$('iGgn').value,t:$('iTgl').value,j:rad('jenis'),k:rad('kat'),sb:rad('sub'),pd:rad('padam'),c:rad('crane'),n:$('iNama').value});
+/* Mengetuk kategori memunculkan sub pilihannya. */
+function radios(b,n,list,on){$(b).replaceChildren(...list.map((v,i)=>{const l=el('label'),c=el('input');c.type='radio';c.name=n;c.value=v;c.id=b+i;c.checked=v===on;l.append(c,v);return l}))}
+function katIsi(k,x){const a=Object.keys(KATEGORI);radios('iKat','kat',k&&!a.includes(k)?[...a,k]:a,k);subIsi(k,x)}
+function subIsi(k,x){const l=k&&KATEGORI[k]?.length?[...KATEGORI[k],'Lainnya']:[];if(x&&!l.includes(x))l.push(x);radios('iSub','sub',l,x);$('wSub').hidden=!l.length;$('lSub').textContent=k+', pilih salah satu';katSaran()}
+function katSaran(){const x=!rad('kat')&&saran(V('iGgn')),b=$('katS');b.hidden=!x;if(x){b.textContent='Pakai saran '+katT(x);b.onclick=()=>{katIsi(x.kategori,x.sub);similar()}}}
+$('iKat').addEventListener('change',()=>{subIsi(rad('kat'),'');$('wSub').scrollIntoView({block:'nearest'})});$('iGgn').addEventListener('input',katSaran);
+function fillF(v={}){$('iPeny').value=v.p||'';$('iPenyL').value=v.pl||'';$('iSec').value=v.s||'';$('iLok').value=v.l||'';$('iAlm').value=v.a||'';almReset();$('iGgn').value=v.g||'';$('iTgl').value=v.t||'';setR('jenis',v.j);katIsi(v.k||'',v.sb||'');setR('padam',v.pd);setR('crane',v.c);$('iNama').value=v.n||nama;$('wNama').hidden=!!edit;$('wTgl').hidden=!!edit?.tanggal;yakin=false;$('err').hidden=true;secs()}
 function open(r,draft){edit=r||null;$('dT').textContent=r?'Ubah temuan':'Tambah temuan';$('saveMore').hidden=!!r;
-  if(draft)fillF(draft);else if(r)fillF({p:r.penyulang,s:r.section,l:r.lokasi,a:r.alamat,g:r.gangguan,t:r.tanggal,j:r.jenis,pd:r.padam?'1':'0',c:r.crane?'1':'0'});else if(!dirty)fillF();
+  if(draft)fillF(draft);else if(r)fillF({p:r.penyulang,s:r.section,l:r.lokasi,a:r.alamat,g:r.gangguan,t:r.tanggal,j:r.jenis,k:r.kategori,sb:r.sub,pd:r.padam?'1':'0',c:r.crane?'1':'0'});else if(!dirty)fillF();
   similar();if(!$('dlg').open)$('dlg').showModal()}
 /* Alamat otomatis: mengikuti koordinat, kecuali sudah diketik sendiri. */
 let geo=null,almKey='',almOwn=false,almT;const almHit={};
@@ -379,10 +415,10 @@ $('btnAdd').onclick=()=>open();$('cancel').onclick=()=>{dirty=false;$('dlg').clo
 $('dlg').addEventListener('close',()=>{edit=null});
 const why=()=>'Gagal menyimpan. Penyimpanan browser penuh atau diblokir.';
 async function save(more){
-  if(busy)return;const v=readF(),p=penyVal(),miss=[[!p,'penyulang','iPeny'],[!v.s.trim(),'section','iSec'],[!v.l.trim(),'titik lokasi','iLok'],[!v.j,'jenis temuan','jG'],[!v.g.trim(),'uraian gangguan','iGgn'],[!v.pd,'butuh padam','pY'],[!v.c,'butuh crane','cY'],[!edit&&!okNama(v.n.trim()),'nama pelapor (nama sebenarnya)','iNama']].filter(m=>m[0]);
+  if(busy)return;const v=readF(),p=penyVal(),miss=[[!p,'penyulang','iPeny'],[!v.s.trim(),'section','iSec'],[!v.l.trim(),'titik lokasi','iLok'],[!v.j,'jenis temuan','jG'],[!v.g.trim(),'uraian gangguan','iGgn'],[!v.k,'kategori','iKat0'],[v.k&&!$('wSub').hidden&&!v.sb,'sub kategori','iSub0'],[!v.pd,'butuh padam','pY'],[!v.c,'butuh crane','cY'],[!edit&&!okNama(v.n.trim()),'nama pelapor (nama sebenarnya)','iNama']].filter(m=>m[0]);
   if(miss.length){$('err').textContent='Lengkapi dulu: '+miss.map(m=>m[1]).join(', ')+'.';$('err').hidden=false;$(miss[0][2]).focus();return}
   if(!edit&&!yakin&&similar().some(x=>x.h.kuat)){yakin=true;$('err').textContent='Temuan ini mirip dengan laporan yang sudah ada. Jika memang berbeda, tekan Simpan sekali lagi.';$('err').hidden=false;$('simil').scrollIntoView({block:'center'});return}
-  const r=edit&&(data.find(x=>x.id===edit.id)||edit),doc={...(r?bare(r):{status:'Belum',selesai:false,alasan:'',tunda:0,semula:'',beda:'',pelapor:v.n.trim(),pengubah:'',dibuat:Date.now()}),penyulang:p,section:v.s.trim(),lokasi:v.l.trim(),alamat:v.a.trim(),jenis:v.j,gangguan:v.g.trim(),padam:v.pd==='1',crane:v.c==='1',diubah:stamp(r)};
+  const r=edit&&(data.find(x=>x.id===edit.id)||edit),doc={...(r?bare(r):{status:'Belum',selesai:false,alasan:'',tunda:0,semula:'',beda:'',pelapor:v.n.trim(),pengubah:'',dibuat:Date.now()}),penyulang:p,section:v.s.trim(),lokasi:v.l.trim(),alamat:v.a.trim(),jenis:v.j,kategori:v.k,sub:v.sb,gangguan:v.g.trim(),padam:v.pd==='1',crane:v.c==='1',diubah:stamp(r)};
   if(!r?.tanggal)doc.tanggal=v.t||'';if(!r)setNama(v.n.trim());
   busy=true;$('save').disabled=$('saveMore').disabled=true;$('err').hidden=true;
   try{store.put(r?.id||newId(),doc,r?'ubah':'baru');dirty=false;
@@ -440,17 +476,18 @@ function ket(r,rs){
 }
 const hari=n=>n?tgl(iso(new Date(n))):'-',yt=x=>x?'Ya':'Tidak',plan=r=>r.tanggal?tgl(r.tanggal):'Belum dijadwalkan';
 function summ(rs){const n=f=>rs.filter(f).length;return[`Jumlah ${rs.length} temuan: belum ${n(r=>r.status==='Belum')}, ditunda ${n(r=>r.status==='Ditunda')}, tidak dapat dieksekusi ${n(r=>r.status==='Tidak dapat dieksekusi')}, selesai ${n(r=>r.selesai)}`,
-  `Butuh padam ${n(r=>r.padam)}, tidak butuh padam ${n(r=>!r.padam)}, butuh crane ${n(r=>r.crane)}, lewat tanggal ${n(telat)}, mungkin berulang ${n(r=>dups().has(r.id))}`]}
+  `Butuh padam ${n(r=>r.padam)}, tidak butuh padam ${n(r=>!r.padam)}, butuh crane ${n(r=>r.crane)}, lewat tanggal ${n(telat)}, mungkin berulang ${n(r=>dups().has(r.id))}`,
+  'Kategori: '+[...uniq(rs.map(r=>r.kategori)).sort((a,b)=>urut(a)-urut(b)).map(k=>k+' '+n(r=>r.kategori===k)),n(r=>!r.kategori)?'belum dikategorikan '+n(r=>!r.kategori):''].filter(Boolean).join(', ')]}
 const kop=(rs,ft)=>[LOK,'Filter: '+ft,'Dicetak: '+tgl(iso(new Date()))+(nama?' oleh '+nama:''),...summ(rs)];
 async function mkXlsx(rs,judul,ft){
-  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Temuan',{views:[{state:'frozen',ySplit:8}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'8:8',margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}}});
-  const H=['No','Penyulang','Section','Titik lokasi','Alamat','Jenis','Gangguan','Padam','Crane','Rencana eksekusi','Status','Keterangan','Tanggal dicatat','Dicatat oleh','Diubah oleh'],N=H.length,T=8,d8=s=>{const[a,b,c]=s.split('-');return new Date(Date.UTC(+a,b-1,+c))};
-  ws.columns=[5,12,16,25,36,16,38,9,9,17,16,40,14,18,18].map(width=>({width}));
+  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Temuan',{views:[{state:'frozen',ySplit:9}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'9:9',margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}}});
+  const H=['No','Penyulang','Section','Titik lokasi','Alamat','Jenis','Kategori','Sub kategori','Gangguan','Padam','Crane','Rencana eksekusi','Status','Keterangan','Tanggal dicatat','Dicatat oleh','Diubah oleh'],N=H.length,T=9,d8=s=>{const[a,b,c]=s.split('-');return new Date(Date.UTC(+a,b-1,+c))};
+  ws.columns=[5,12,16,25,36,16,14,20,38,9,9,17,16,40,14,18,18].map(width=>({width}));
   [judul,...kop(rs,ft)].forEach((t,i)=>{ws.mergeCells(i+1,1,i+1,N);const c=ws.getCell(i+1,1);c.value=t;c.font=!i?{name:'Calibri',size:16,bold:true}:i===1?{name:'Calibri',size:12,bold:true}:{name:'Calibri',size:10,color:{argb:'FF55544A'}};c.alignment={vertical:'middle'}});
   ws.getRow(1).height=26;ws.getRow(T).values=H;ws.getRow(T).height=22;
-  rs.forEach((r,i)=>ws.addRow([i+1,r.penyulang,r.section||'-',r.lokasi,r.alamat||'-',r.jenis,r.gangguan,yt(r.padam),yt(r.crane),okTgl(r.tanggal)?d8(r.tanggal):plan(r),r.status,ket(r,rs)||'-',r.dibuat?d8(iso(new Date(r.dibuat))):'-',r.pelapor||'-',r.pengubah||'-']));
+  rs.forEach((r,i)=>ws.addRow([i+1,r.penyulang,r.section||'-',r.lokasi,r.alamat||'-',r.jenis,r.kategori||'-',r.sub||'-',r.gangguan,yt(r.padam),yt(r.crane),okTgl(r.tanggal)?d8(r.tanggal):plan(r),r.status,ket(r,rs)||'-',r.dibuat?d8(iso(new Date(r.dibuat))):'-',r.pelapor||'-',r.pengubah||'-']));
   const s={style:'thin',color:{argb:'FFBDBBAA'}};
-  for(let n=T;n<=T+rs.length;n++)for(let c=1;c<=N;c++){const x=ws.getCell(n,c);x.border={top:s,left:s,bottom:s,right:s};x.alignment={vertical:'top',wrapText:true,horizontal:[1,8,9,10,11,13].includes(c)?'center':'left'};if(n===T){x.font={name:'Calibri',size:11,bold:true};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFD91A'}};x.alignment.vertical='middle'}else if(c===10||c===13)x.numFmt='dd/mm/yyyy'}
+  for(let n=T;n<=T+rs.length;n++)for(let c=1;c<=N;c++){const x=ws.getCell(n,c);x.border={top:s,left:s,bottom:s,right:s};x.alignment={vertical:'top',wrapText:true,horizontal:[1,10,11,12,13,15].includes(c)?'center':'left'};if(n===T){x.font={name:'Calibri',size:11,bold:true};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFD91A'}};x.alignment.vertical='middle'}else if(c===12||c===15)x.numFmt='dd/mm/yyyy'}
   ws.autoFilter={from:{row:T,column:1},to:{row:T+rs.length,column:N}};
   return wb.xlsx.writeBuffer();
 }
@@ -461,27 +498,27 @@ function mkPdf(rs,judul,ft){
   d.setFont('helvetica','normal').setFontSize(9).setTextColor(85);
   kop(rs,ft).forEach((t,i)=>{d.setFont('helvetica',i?'normal':'bold').setFontSize(i?9:11).setTextColor(i?85:20);for(const l of d.splitTextToSize(lat(t),W-24)){d.text(l,12,y);y+=i?4.5:5.5}});
   d.autoTable({startY:y+1,margin:{left:12,right:12,bottom:14,top:12},theme:'grid',rowPageBreak:'avoid',
-    head:[['No','Penyulang','Section','Titik lokasi dan alamat','Jenis','Gangguan','Padam','Crane','Rencana','Status','Keterangan','Dicatat']],
-    body:rs.map((r,i)=>[i+1,r.penyulang,r.section||'-',r.lokasi+(r.alamat?'\n'+r.alamat:''),r.jenis,r.gangguan,yt(r.padam),yt(r.crane),plan(r),r.status,ket(r,rs)||'-',hari(r.dibuat)+(r.pelapor?'\n'+r.pelapor:'')].map(lat)),
+    head:[['No','Penyulang','Section','Titik lokasi dan alamat','Jenis dan kategori','Gangguan','Padam','Crane','Rencana','Status','Keterangan','Dicatat']],
+    body:rs.map((r,i)=>[i+1,r.penyulang,r.section||'-',r.lokasi+(r.alamat?'\n'+r.alamat:''),r.jenis+'\n'+katT(r),r.gangguan,yt(r.padam),yt(r.crane),plan(r),r.status,ket(r,rs)||'-',hari(r.dibuat)+(r.pelapor?'\n'+r.pelapor:'')].map(lat)),
     styles:{fontSize:7.5,cellPadding:1.5,lineColor:[189,187,170],lineWidth:.15,textColor:[23,23,15],overflow:'linebreak'},headStyles:{fillColor:[255,217,26],textColor:[23,23,15],fontStyle:'bold'},
-    columnStyles:{0:{cellWidth:8,halign:'center'},1:{cellWidth:17},2:{cellWidth:19},3:{cellWidth:48},4:{cellWidth:18},6:{cellWidth:13,halign:'center'},7:{cellWidth:12,halign:'center'},8:{cellWidth:20,halign:'center'},9:{cellWidth:20},10:{cellWidth:42},11:{cellWidth:20}}});
+    columnStyles:{0:{cellWidth:8,halign:'center'},1:{cellWidth:17},2:{cellWidth:19},3:{cellWidth:43},4:{cellWidth:27},6:{cellWidth:13,halign:'center'},7:{cellWidth:12,halign:'center'},8:{cellWidth:20,halign:'center'},9:{cellWidth:20},10:{cellWidth:42},11:{cellWidth:20}}});
   const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i).setFont('helvetica','normal').setFontSize(8).setTextColor(110);d.text('Rekap Temuan ASIIK - '+LOK,12,H-7);d.text(`Halaman ${i} dari ${n}`,W-12,H-7,{align:'right'})}
   return d.output('arraybuffer');
 }
 const JUDUL='Rekap Temuan ASIIK';
 const PER={tanggal:[['Semua',''],['7 hari ke depan','7'],['Bulan ini','bulan'],['Bulan depan','depan'],['Bulan lalu','lalu'],['Tahun ini','tahun'],['Lewat tanggal, belum selesai','lewat'],['Belum dijadwalkan','none'],['Rentang tanggal…','custom']],
   dibuat:[['Semua',''],['Hari ini','ini'],['7 hari terakhir','-7'],['Bulan ini','bulan'],['Bulan lalu','lalu'],['Tahun ini','tahun'],['Rentang tanggal…','custom']]};
-const XS=[['xStatus','fStatus'],['xJenis','fJenis'],['xPadam','fPadam'],['xCrane','fCrane'],['xBer','fBer'],['xSort','fSort']];
+const XS=[['xStatus','fStatus'],['xJenis','fJenis'],['xKat','fKat'],['xPadam','fPadam'],['xCrane','fCrane'],['xBer','fBer'],['xSort','fSort']];
 const got1=b=>[...$(b).querySelectorAll(':checked')].map(e=>e.value);
 function chips(b,list,on){$(b).replaceChildren(...list.map((v,i)=>{const l=el('label'),c=el('input');c.type='checkbox';c.value=v;c.id=b+i;c.checked=on.includes(v);l.append(c,v);return l}))}
 function xsec(on){const p=got1('xPeny'),l=uniq(data.filter(r=>!p.length||p.includes(r.penyulang)).map(r=>r.section));chips('xSec',l,on);$('wSec').hidden=!l.length}
 function xper(v){$('xTgl').replaceChildren(...PER[V('xBy')].map(o=>new Option(...o)));$('xTgl').value=PER[V('xBy')].some(o=>o[1]===v)?v:''}
-const xcrit=()=>({q:V('xQ'),peny:got1('xPeny'),sec:got1('xSec'),status:V('xStatus'),jenis:V('xJenis'),padam:V('xPadam'),crane:V('xCrane'),ber:V('xBer'),by:V('xBy'),tgl:V('xTgl'),dari:V('xDari'),sampai:V('xSampai'),sort:V('xSort')});
+const xcrit=()=>({q:V('xQ'),peny:got1('xPeny'),sec:got1('xSec'),status:V('xStatus'),jenis:V('xJenis'),kat:V('xKat'),padam:V('xPadam'),crane:V('xCrane'),ber:V('xBer'),by:V('xBy'),tgl:V('xTgl'),dari:V('xDari'),sampai:V('xSampai'),sort:V('xSort')});
 function xtext(c){
   const o=[],t=i=>$(i).selectedOptions[0].text;
   if(c.peny.length)o.push('Penyulang: '+c.peny.join(', '));if(c.sec.length)o.push('Section: '+c.sec.join(', '));
   if(c.tgl){const[a,b]=c.tgl==='custom'?[c.dari,c.sampai]:period(c.tgl);if(a||b||c.tgl!=='custom')o.push(t('xBy')+': '+(a||b?(a===b?tgl(a):(a?tgl(a):'awal')+' s.d. '+(b?tgl(b):'akhir')):t('xTgl')))}
-  if(c.status)o.push('Status: '+t('xStatus'));if(c.jenis)o.push('Jenis: '+c.jenis);if(c.padam)o.push(t('xPadam'));if(c.crane)o.push(t('xCrane'));if(c.ber)o.push(t('xBer'));if(c.q.trim())o.push('Kata kunci: "'+c.q.trim()+'"');
+  if(c.status)o.push('Status: '+t('xStatus'));if(c.jenis)o.push('Jenis: '+c.jenis);if(c.kat)o.push('Kategori: '+t('xKat'));if(c.padam)o.push(t('xPadam'));if(c.crane)o.push(t('xCrane'));if(c.ber)o.push(t('xBer'));if(c.q.trim())o.push('Kata kunci: "'+c.q.trim()+'"');
   return o.join('; ')||'Semua temuan';
 }
 let xbusy=false;
@@ -494,7 +531,7 @@ $('btnX').onclick=()=>{
   let j='';try{j=localStorage.getItem('jtm-judul')||''}catch{}$('xJ').value=j&&j!=='Laporan Temuan Gangguan dan Potensi Gangguan JTM'?j:JUDUL;
   $('xerr').hidden=true;xshow();$('dx').showModal();$('dx').scrollTop=0;load('xlsx').catch(()=>{});load('pdf').catch(()=>{})};
 $('xfrm').addEventListener('input',e=>{if(e.target.closest('#xPeny'))xsec(got1('xSec'));if(e.target.id==='xBy')xper(V('xTgl'));xshow()});
-$('xreset').onclick=()=>{chips('xPeny',uniq(data.map(r=>r.penyulang)),[]);xsec([]);for(const i of['xStatus','xJenis','xPadam','xCrane','xBer','xQ','xDari','xSampai','xTgl'])$(i).value='';xshow()};
+$('xreset').onclick=()=>{chips('xPeny',uniq(data.map(r=>r.penyulang)),[]);xsec([]);for(const i of['xStatus','xJenis','xKat','xPadam','xCrane','xBer','xQ','xDari','xSampai','xTgl'])$(i).value='';xshow()};
 $('xcancel').onclick=()=>$('dx').close();$('xfrm').onsubmit=e=>e.preventDefault();
 async function xgo(k,b){
   if(xbusy)return;const c=xcrit(),rs=pick(c),ft=xtext(c),j=V('xJ').trim()||JUDUL,t=b.textContent;xbusy=true;$('xls').disabled=$('pdf').disabled=true;b.textContent='Menyiapkan…';$('xerr').hidden=true;
@@ -539,7 +576,7 @@ function merge(x,sent){
 function sync(){
   if(run)return run;
   run=(async()=>{
-    try{const sent=JSON.parse(JSON.stringify(q)),x=await call({v:3,ops:sent,pin,nama}),baru=x.versi>=3;
+    try{const sent=JSON.parse(JSON.stringify(q)),x=await call({v:4,kirim:sent,pin,nama}),baru=x.versi>=4;
       if(!Array.isArray(x.data))throw{k:'akses'};
       if(baru&&pin&&n()&&x.pin!=='benar'&&x.pin)pin='';
       merge(x,baru?sent:null);fail=baru?'':'lama';last=jam()}
