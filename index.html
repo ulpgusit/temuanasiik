@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Rekap Temuan ASIIK</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3CclipPath id=%22k%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23k)%22%3E%3Crect width=%22512%22 height=%22512%22 fill=%22%23ffd91a%22/%3E%3Cg transform=%22translate(0 0) scale(1)%22%3E%3Cg fill=%22none%22 stroke=%22%2317170f%22 stroke-width=%2211%22%3E%3Cpath d=%22M-80 172Q30 214 122 136Q256 214 390 136Q482 214 592 172%22/%3E%3C/g%3E%0A%3Cg fill=%22%2317170f%22%3E%3Crect x=%22230%22 y=%2274%22 width=%2252%22 height=%22560%22/%3E%3Crect x=%2288%22 y=%22160%22 width=%22336%22 height=%2244%22 rx=%226%22/%3E%3Crect x=%22104%22 y=%22116%22 width=%2236%22 height=%2250%22 rx=%228%22/%3E%3Crect x=%22372%22 y=%22116%22 width=%2236%22 height=%2250%22 rx=%228%22/%3E%3C/g%3E%0A%3Cpath d=%22M136 200L256 312L376 200%22 fill=%22none%22 stroke=%22%2317170f%22 stroke-width=%2224%22/%3E%0A%3Ccircle cx=%22366%22 cy=%22358%22 r=%22104%22 fill=%22%23ffd91a%22/%3E%3Ccircle cx=%22366%22 cy=%22358%22 r=%2284%22 fill=%22%23d11a20%22/%3E%3Crect x=%22353%22 y=%22306%22 width=%2226%22 height=%2262%22 rx=%2211%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22366%22 cy=%22395%22 r=%2215%22 fill=%22%23fff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffd91a">
+<meta name="apple-mobile-web-app-title" content="Temuan ASIIK">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -182,6 +187,7 @@ small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:
   <p class="sec full" style="border:0;padding:0">Nama pengguna</p>
   <label class="t full" for="sNama">Nama di perangkat ini<input id="sNama" autocomplete="name"><small>Tulis nama sebenarnya. Nama ini tercatat di setiap perubahan.</small></label>
   <div class="full acts"><button type="button" id="sName">Simpan nama</button><button type="button" id="sLock" hidden>Kunci lagi dengan PIN</button></div>
+  <div class="full" id="wPwa"><p class="sec">Pasang di HP</p><p id="pInfo" style="margin:6px 0 10px"></p><div class="acts"><button type="button" id="pGo" hidden>Pasang aplikasi</button></div></div>
   <p class="sec full">Ganti PIN bersama</p>
   <label class="t full" for="p0">PIN lama<input id="p0" type="password" inputmode="numeric" autocomplete="off"></label>
   <label class="t" for="p1">PIN baru<input id="p1" type="password" inputmode="numeric" autocomplete="off"></label>
@@ -591,6 +597,13 @@ $('sFile').onchange=async()=>{const f=$('sFile').files[0];$('sFile').value='';if
     const nq={...q};for(const r of add)nq[r.id]={d:bare(r),log:[{aksi:'pulihkan',nama,alasan:'Dari file cadangan',waktu:Date.now()}]};const nd=[...data,...add];
     keep(K,nd);keep(KQ,nq);data=nd;q=nq;paint();sync();$('ds').close();toast(add.length+' temuan dipulihkan')}catch{serr('File cadangan tidak bisa dibaca.')}};
 
+/* Pemasangan di HP */
+let pasang=null;const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+function pwa(){$('wPwa').hidden=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;$('pGo').hidden=!pasang;
+  $('pInfo').textContent=pasang?'Aplikasi muncul di layar utama seperti aplikasi biasa.':ios?'Di Safari, ketuk tombol Bagikan, lalu "Tambah ke Layar Utama".':'Di Chrome, buka menu titik tiga, lalu "Tambahkan ke layar utama" atau "Instal aplikasi".'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pasang=e;pwa()});addEventListener('appinstalled',()=>{pasang=null;pwa();toast('Aplikasi terpasang')});
+$('pGo').onclick=async()=>{const e=pasang;pasang=null;if(e){await e.prompt();await e.userChoice.catch(()=>{})}pwa()};pwa();
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 $('btnR').onclick=async()=>{const s=()=>JSON.stringify([...data].sort((a,b)=>cmp(a.id,b.id))),lama=s();await sync();if(!fail)toast(lama===s()?'Data sudah yang terbaru':'Data diperbarui, '+data.length+' temuan')};
 pull();
 /* Perangkat yang dulu menyimpan tanpa spreadsheet: semua temuannya ikut dikirim. */
